@@ -1,0 +1,51 @@
+<div class="finalized-section">
+  <div class="section-header">
+    <h2>✅ Finalized Medical Reports</h2>
+    <span class="count-badge">{{ finalizedReports.length }}</span>
+  </div>
+
+  <div *ngIf="finalizedReports.length === 0" class="empty-state">
+    <div class="empty-icon">📋</div>
+    <p>No finalized reports yet.</p>
+    <small>Reports will appear here once doctors finalize your medical records.</small>
+  </div>
+
+  <div *ngIf="finalizedReports.length > 0" class="reports-grid">
+    <div *ngFor="let report of finalizedReports" class="report-tile">
+      <div class="report-tile-header" (click)="toggleReport(report.id)">
+        <div class="tile-title">
+          <span class="category-icon">{{ getCategoryIcon(report.category) }}</span>
+          <div>
+            <h3>{{ report.fileName }}</h3>
+            <p class="category">{{ report.category | uppercase }}</p>
+          </div>
+        </div>
+        <span class="chevron" [class.expanded]="expandedReport === report.id">›</span>
+      </div>
+
+      <div *ngIf="expandedReport === report.id" class="report-details">
+        <div class="detail-row">
+          <span class="detail-label">📅 Upload Date:</span>
+          <span class="detail-value">{{ report.uploadDate }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">📂 File Type:</span>
+          <span class="detail-value">{{ report.fileType.toUpperCase() }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">✓ Status:</span>
+          <span class="detail-value status-finalized">FINALIZED</span>
+        </div>
+
+        <div *ngIf="report.doctorNotes" class="doctor-notes-section">
+          <strong>👨‍⚕️ Doctor's Assessment:</strong>
+          <div class="notes-content">{{ report.doctorNotes }}</div>
+        </div>
+
+        <button class="btn-download" (click)="downloadReport(report)">
+          ⬇️ Download Report
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

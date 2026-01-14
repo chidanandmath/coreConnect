@@ -1,0 +1,74 @@
+<div class="appointment-section">
+  <div class="section-header">
+    <h2>📅 Appointments</h2>
+    <button class="btn-book" (click)="showBookingForm = !showBookingForm">
+      {{ showBookingForm ? 'Close' : '+ Book Appointment' }}
+    </button>
+  </div>
+
+  <!-- Booking Form -->
+  <div *ngIf="showBookingForm" class="booking-form">
+    <div class="form-group">
+      <label for="doctor">Select Doctor</label>
+      <select id="doctor" [(ngModel)]="newAppointment.doctorName" class="form-input">
+        <option value="">Choose a doctor...</option>
+        <option *ngFor="let doc of doctors" [value]="doc.name">{{ doc.name }}</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="date">Appointment Date</label>
+      <input id="date" type="date" [(ngModel)]="newAppointment.date" class="form-input" />
+    </div>
+
+    <div class="form-group">
+      <label for="time">Appointment Time</label>
+      <input id="time" type="time" [(ngModel)]="newAppointment.time" class="form-input" />
+    </div>
+
+    <div class="form-group">
+      <label for="reason">Reason for Visit</label>
+      <textarea id="reason" [(ngModel)]="newAppointment.reason" class="form-input" rows="3"></textarea>
+    </div>
+
+    <button class="btn-primary" (click)="bookAppointment()">Confirm Booking</button>
+  </div>
+
+  <!-- Appointments List -->
+  <div class="appointments-list">
+    <div *ngIf="appointments.length === 0" class="empty-state">
+      <p>No appointments scheduled yet.</p>
+    </div>
+
+    <div *ngFor="let apt of appointments" [class]="'appointment-card ' + getStatusClass(apt.status)">
+      <div class="appointment-header">
+        <div class="doctor-info">
+          <h3>👨‍⚕️ {{ apt.doctorName }}</h3>
+          <p class="reason">{{ apt.reason }}</p>
+        </div>
+        <span [class]="'status-badge status-' + apt.status">{{ apt.status | uppercase }}</span>
+      </div>
+
+      <div class="appointment-details">
+        <div class="detail">
+          <span class="label">📆 Date:</span>
+          <span class="value">{{ apt.date }}</span>
+        </div>
+        <div class="detail">
+          <span class="label">⏰ Time:</span>
+          <span class="value">{{ apt.time }}</span>
+        </div>
+      </div>
+
+      <div *ngIf="apt.notes" class="appointment-notes">
+        <strong>Notes:</strong> {{ apt.notes }}
+      </div>
+
+      <button *ngIf="apt.status === 'scheduled'" 
+              class="btn-cancel" 
+              (click)="cancelAppointment(apt.id)">
+        Cancel Appointment
+      </button>
+    </div>
+  </div>
+</div>

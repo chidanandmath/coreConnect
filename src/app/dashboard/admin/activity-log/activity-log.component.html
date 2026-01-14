@@ -1,0 +1,14 @@
+<div class="activity-log">
+  <div class="header">
+    <h3>System Activity</h3>
+    <button class="btn" (click)="clear()">Clear</button>
+  </div>
+  <div *ngIf="entries.length === 0" class="empty">No activity recorded yet.</div>
+  <ul *ngIf="entries.length>0" class="log-list">
+    <li *ngFor="let e of entries">
+      <div class="ts">{{ e.timestamp }}</div>
+      <div class="action">{{ e.action }}</div>
+      <div class="details">{{ e.details }}</div>
+    </li>
+  </ul>
+</div>

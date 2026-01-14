@@ -1,0 +1,37 @@
+<div class="image-review">
+  <div class="cases-list">
+    <h3>Cases with Images</h3>
+    <ul *ngIf="cases.length > 0" class="list">
+      <li *ngFor="let c of cases" [class.selected]="selectedCase?.id === c.id" (click)="selectCase(c)">
+        <div class="case-info">
+          <span class="patient">{{ c.patientName }}</span>
+          <span class="type">{{ c.caseType }}</span>
+        </div>
+        <span class="img-count">{{ c.images.length }} 📸</span>
+      </li>
+    </ul>
+    <div *ngIf="cases.length === 0" class="empty">No cases with images</div>
+  </div>
+
+  <div class="image-viewer" *ngIf="selectedCase">
+    <h3>{{ selectedCase.patientName }} - Images</h3>
+    <div class="thumbnails">
+      <div *ngFor="let img of selectedCase.images" class="thumbnail" (click)="viewImage(img.url, img.id)" [class.reviewed]="img.reviewed">
+        <img [src]="img.url" [alt]="img.name" />
+        <span *ngIf="img.reviewed" class="check">✓</span>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="showModal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Image Review</h3>
+        <button (click)="closeModal()" class="close">×</button>
+      </div>
+      <div class="modal-body">
+        <img [src]="selectedImage || ''" alt="Review image" />
+      </div>
+    </div>
+  </div>
+</div>

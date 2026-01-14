@@ -1,0 +1,47 @@
+<div class="report-finalization">
+  <div class="cases-list">
+    <h3>📋 Cases Ready to Finalize</h3>
+    <div *ngIf="message" [class]="'message ' + messageType">{{ message }}</div>
+    <ul class="list" *ngIf="cases.length > 0; else noCases">
+      <li *ngFor="let c of cases" (click)="selectCase(c)" [class.selected]="selectedCase?.id === c.id">
+        <div>
+          <span class="patient">{{ c.patientName }}</span>
+          <span class="type">{{ c.caseType }}</span>
+        </div>
+        <span class="status">{{ c.status }}</span>
+      </li>
+    </ul>
+    <ng-template #noCases>
+      <div class="empty">No cases pending finalization</div>
+    </ng-template>
+  </div>
+
+  <div class="finalization-panel">
+    <h3>✅ Finalize Report</h3>
+    <div *ngIf="selectedCase; else selectPrompt">
+      <div class="case-info">
+        <p><strong>Patient:</strong> {{ selectedCase.patientName }}</p>
+        <p><strong>Case Type:</strong> {{ selectedCase.caseType }}</p>
+        <p><strong>Current Status:</strong> {{ selectedCase.status }}</p>
+        <p><strong>Images Reviewed:</strong> {{ selectedCase.images?.length || 0 }}</p>
+      </div>
+      <button class="btn-finalize" (click)="openFinalizationModal()">Finalize & Send Report</button>
+    </div>
+    <ng-template #selectPrompt>
+      <div class="empty">Select a case to finalize</div>
+    </ng-template>
+  </div>
+
+  <div *ngIf="showModal" class="modal-overlay">
+    <div class="modal">
+      <h3>Confirm Report Finalization</h3>
+      <p class="patient-name">{{ selectedCase?.patientName }}</p>
+      <label>Final Clinical Findings:</label>
+      <textarea [(ngModel)]="finalNotes" placeholder="Add any final notes or findings..."></textarea>
+      <div class="modal-actions">
+        <button class="btn" (click)="closeModal()">Cancel</button>
+        <button class="btn-primary" (click)="confirmFinalization()">Finalize & Send</button>
+      </div>
+    </div>
+  </div>
+</div>

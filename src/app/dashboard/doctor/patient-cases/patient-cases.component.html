@@ -1,0 +1,33 @@
+<div class="patient-cases">
+  <div class="cases-list">
+    <h3>Assigned Patient Cases</h3>
+    <div *ngIf="cases.length === 0" class="empty">No cases assigned yet.</div>
+    <ul *ngIf="cases.length > 0" class="list">
+      <li *ngFor="let c of cases" [class.selected]="selectedCase?.id === c.id" (click)="selectCase(c)">
+        <div class="case-header">
+          <span class="patient">👤 {{ c.patientName }}</span>
+          <span class="status" [style.backgroundColor]="getStatusBadge(c.status) + '33'" [style.color]="getStatusBadge(c.status)">{{ c.status }}</span>
+        </div>
+        <div class="case-type">{{ c.caseType }}</div>
+        <div class="images-count">📸 {{ c.images.length }} image(s)</div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="case-details" *ngIf="selectedCase">
+    <h3>{{ selectedCase.patientName }} - {{ selectedCase.caseType }}</h3>
+    <div class="meta">
+      <span>Case ID: {{ selectedCase.id }}</span>
+      <span>Status: {{ selectedCase.status }}</span>
+    </div>
+    <div class="images">
+      <h4>Images</h4>
+      <ul>
+        <li *ngFor="let img of selectedCase.images">
+          <span class="img-name">{{ img.name }}</span>
+          <span *ngIf="img.reviewed" class="reviewed">✓ Reviewed</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

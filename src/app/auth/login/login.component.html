@@ -1,0 +1,80 @@
+<div class="login-page">
+    <div class="login-card">
+        <div class="login-media" aria-hidden="true">
+            <!-- Simple inline SVG illustration for healthcare theme -->
+            <svg class="illustration" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="healthcare illustration">
+                <defs>
+                    <linearGradient id="g" x1="0" x2="1">
+                        <stop offset="0%" stop-color="#4fd1c5" />
+                        <stop offset="100%" stop-color="#3182ce" />
+                    </linearGradient>
+                </defs>
+                <rect x="0" y="0" width="600" height="400" fill="url(#g)" rx="20"/>
+                <g transform="translate(80,60) scale(0.9)" fill="#fff" opacity="0.95">
+                    <circle cx="220" cy="120" r="50" fill="#fff" opacity="0.12" />
+                    <path d="M100 220 q60 -120 200 -40 q40 30 80 -10" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <g transform="translate(30,20)">
+                        <rect x="40" y="150" width="140" height="110" rx="10" fill="#fff" opacity="0.06" />
+                        <path d="M90 180 v50 M120 180 v50" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+                    </g>
+                </g>
+            </svg>
+        </div>
+
+        <div class="login-form">
+            <div class="brand-row">
+                <div class="logo-mark">❤</div>
+                <div>
+                    <h2 class="title">CoreConnect</h2>
+                    <div class="subtitle">Patient Management Portal</div>
+                </div>
+            </div>
+
+            <div class="role-selection">
+                <label class="role-label">Login as:</label>
+                <div class="role-buttons">
+                    <button type="button" 
+                            class="role-btn" 
+                            [class.active]="selectedRole === 'ADMIN'"
+                            (click)="selectRole('ADMIN')">
+                        <span class="role-icon">👨‍💼</span>
+                        <span class="role-text">Admin</span>
+                    </button>
+                    <button type="button" 
+                            class="role-btn" 
+                            [class.active]="selectedRole === 'DOCTOR'"
+                            (click)="selectRole('DOCTOR')">
+                        <span class="role-icon">👨‍⚕️</span>
+                        <span class="role-text">Doctor</span>
+                    </button>
+                    <button type="button" 
+                            class="role-btn" 
+                            [class.active]="selectedRole === 'PATIENT'"
+                            (click)="selectRole('PATIENT')">
+                        <span class="role-icon">👤</span>
+                        <span class="role-text">Patient</span>
+                    </button>
+                </div>
+            </div>
+
+            <form (ngSubmit)="login()" #loginForm="ngForm" novalidate>
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input id="username" name="username" [(ngModel)]="username" required autocomplete="username" />
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input id="password" name="password" [(ngModel)]="password" type="password" required autocomplete="current-password" />
+                </div>
+
+                <button class="btn-primary" type="submit" [disabled]="!loginForm.form.valid">Sign In</button>
+            </form>
+
+            <div class="login-foot">
+                <a class="forgot" href="#">Forgot password?</a>
+            </div>
+        </div>
+    </div>
+
+</div>

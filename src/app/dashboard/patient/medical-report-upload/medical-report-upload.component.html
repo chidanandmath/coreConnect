@@ -1,0 +1,66 @@
+<div class="report-section">
+  <div class="section-header">
+    <h2>📄 Medical Reports</h2>
+    <button class="btn-upload" (click)="showUploadForm = !showUploadForm">
+      {{ showUploadForm ? 'Close' : '+ Upload Report' }}
+    </button>
+  </div>
+
+  <!-- Upload Form -->
+  <div *ngIf="showUploadForm" class="upload-form">
+    <div class="form-group">
+      <label for="category">Report Category</label>
+      <select id="category" [(ngModel)]="newReport.category" class="form-input">
+        <option *ngFor="let cat of categories" [value]="cat.id">{{ cat.label }}</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="file">Select File</label>
+      <div class="file-input-wrapper">
+        <input id="file" type="file" (change)="onFileSelected($event)" 
+               accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.gif" class="file-input" />
+        <span class="file-label">{{ selectedFile ? selectedFile.name : 'Choose file...' }}</span>
+      </div>
+      <small>Accepted: PDF, Word, Image files (Max 10MB)</small>
+    </div>
+
+    <button class="btn-primary" (click)="uploadReport()">Upload Report</button>
+  </div>
+
+  <!-- Reports List -->
+  <div class="reports-list">
+    <div *ngIf="reports.length === 0" class="empty-state">
+      <p>No medical reports uploaded yet.</p>
+    </div>
+
+    <div *ngFor="let report of reports" class="report-card">
+      <div class="report-header">
+        <div class="report-info">
+          <h3>{{ getCategoryLabel(report.category) }}</h3>
+          <p class="file-name">📎 {{ report.fileName }}</p>
+        </div>
+        <span class="status-badge" [style.background-color]="getStatusColor(report.status) + '20'"
+              [style.color]="getStatusColor(report.status)">
+          {{ report.status | uppercase }}
+        </span>
+      </div>
+
+      <div class="report-details">
+        <div class="detail">
+          <span class="label">📅 Uploaded:</span>
+          <span class="value">{{ report.uploadDate }}</span>
+        </div>
+        <div class="detail">
+          <span class="label">📂 Type:</span>
+          <span class="value">{{ report.fileType.toUpperCase() }}</span>
+        </div>
+      </div>
+
+      <div *ngIf="report.doctorNotes" class="doctor-notes">
+        <strong>👨‍⚕️ Doctor's Notes:</strong>
+        <p>{{ report.doctorNotes }}</p>
+      </div>
+    </div>
+  </div>
+</div>

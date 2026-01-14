@@ -1,0 +1,55 @@
+<div class="doctor-dashboard">
+  <app-header></app-header>
+
+  <div class="dashboard-header">
+    <div class="header-content">
+      <h1>👨‍⚕️ Doctor Dashboard</h1>
+      <p>Manage patient cases, review medical images, and finalize reports</p>
+    </div>
+  </div>
+
+  <div class="dashboard-tabs">
+    <button 
+      class="tab-btn" 
+      [class.active]="activeTab === 'cases'" 
+      (click)="setTab('cases')">
+      📋 Patient Cases
+    </button>
+    <button 
+      class="tab-btn" 
+      [class.active]="activeTab === 'images'" 
+      (click)="setTab('images')">
+      🖼️ Image Review
+    </button>
+    <button 
+      class="tab-btn" 
+      [class.active]="activeTab === 'findings'" 
+      (click)="setTab('findings')">
+      📝 Add Findings
+    </button>
+    <button 
+      class="tab-btn" 
+      [class.active]="activeTab === 'finalize'" 
+      (click)="setTab('finalize')">
+      ✅ Finalize Report
+    </button>
+  </div>
+
+  <div class="dashboard-content">
+    <div class="tab-content" *ngIf="activeTab === 'cases'">
+      <app-patient-cases></app-patient-cases>
+    </div>
+
+    <div class="tab-content" *ngIf="activeTab === 'images'">
+      <app-image-review></app-image-review>
+    </div>
+
+    <div class="tab-content" *ngIf="activeTab === 'findings'">
+      <app-findings></app-findings>
+    </div>
+
+    <div class="tab-content" *ngIf="activeTab === 'finalize'">
+      <app-report-finalization></app-report-finalization>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+.admin-dashboard { padding: 85px 28px 28px 28px; background: linear-gradient(180deg,#f8feff,#fbfff6); min-height:100vh; }
+.header { margin-bottom: 20px; }
+.header h1 { margin:0; color:#0b1220; }
+.header p { margin:4px 0 0 0; color:#64748b; }
+
+.grid { display:grid; gap:18px; grid-template-columns: 1fr 360px; align-items:start; }
+.grid app-activity-log { grid-column: 1 / -1; }
+
+@media (max-width: 980px) {
+	.grid { grid-template-columns: 1fr; }
+	.grid app-activity-log { grid-column: 1 / -1; }
+}
+

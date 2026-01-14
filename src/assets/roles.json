@@ -1,0 +1,5 @@
+{
+  "ADMIN": ["dashboard", "users", "reports"],
+  "DOCTOR": ["dashboard", "patients"],
+  "PATIENT": ["dashboard", "appointments"]
+}

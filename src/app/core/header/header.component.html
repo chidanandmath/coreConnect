@@ -1,0 +1,16 @@
+<header class="cc-header">
+  <div class="left">
+    <div class="brand">
+      <span class="logo">❤️ CoreConnect</span>
+      <span class="tag">Healthcare Patient Management</span>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="user-info" *ngIf="user">
+      <span class="name">{{ user.username }}</span>
+      <span class="role">{{ user.role }}</span>
+    </div>
+    <button class="btn-logout" (click)="logout()">Logout</button>
+  </div>
+</header>

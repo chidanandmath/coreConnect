@@ -1,0 +1,20 @@
+.activity-log {
+	background: linear-gradient(180deg,#ffffff,#fbfeff);
+	padding: 18px;
+	border-radius: 12px;
+	box-shadow: 0 8px 20px rgba(2,6,23,0.06);
+	border: 1px solid rgba(15,23,42,0.04);
+}
+
+.activity-log .header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+.log-list { list-style:none; margin:8px 0 0 0; padding:0; }
+.log-list li { padding:12px; border-radius:8px; background:#fff; margin-bottom:8px; display:flex; gap:12px; align-items:flex-start; box-shadow: 0 4px 10px rgba(2,6,23,0.03); }
+.ts { color:#94a3b8; font-size:12px; width:200px; }
+.action { font-weight:700; color:#0b1220; }
+.details { color:#475569; font-size:13px; }
+.empty { padding:20px; color:#64748b; text-align:center; }
+
+@media (max-width: 768px) {
+	.ts { display:none; }
+	.log-list li { flex-direction: column; align-items:stretch; }
+}

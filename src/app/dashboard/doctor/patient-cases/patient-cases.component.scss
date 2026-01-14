@@ -1,0 +1,35 @@
+.patient-cases {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 16px;
+  padding: 16px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(2,6,23,0.06);
+}
+
+.cases-list { background: #f8fafc; border-radius: 10px; padding: 12px; }
+.cases-list h3 { margin: 0 0 8px 0; }
+.list { list-style: none; padding: 0; margin: 0; }
+.list li { padding: 10px; background: white; border-radius: 8px; margin-bottom: 8px; cursor: pointer; border: 2px solid transparent; }
+.list li.selected { border-color: #2b8be0; background: #eff6ff; }
+.case-header { display: flex; justify-content: space-between; align-items: center; }
+.patient { font-weight: 600; }
+.status { padding: 2px 8px; border-radius: 4px; font-size: 12px; }
+.case-type { font-size: 13px; color: #64748b; margin-top: 4px; }
+.images-count { font-size: 12px; color: #94a3b8; }
+
+.case-details { background: #f8fafc; border-radius: 10px; padding: 14px; }
+.case-details h3 { margin: 0; }
+.meta { font-size: 12px; color: #64748b; margin: 8px 0; }
+.images { margin-top: 12px; }
+.images h4 { margin: 0 0 8px 0; }
+.images ul { list-style: none; padding: 0; margin: 0; }
+.images li { padding: 8px; background: white; border-radius: 6px; margin-bottom: 4px; display: flex; justify-content: space-between; }
+.img-name { font-size: 13px; }
+.reviewed { color: #10b981; font-size: 12px; font-weight: 600; }
+.empty { color: #64748b; text-align: center; padding: 20px; }
+
+@media (max-width: 768px) {
+  .patient-cases { grid-template-columns: 1fr; }
+}

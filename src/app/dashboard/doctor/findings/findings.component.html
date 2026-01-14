@@ -1,0 +1,32 @@
+<div class="findings">
+  <div class="cases-list">
+    <h3>Cases for Findings</h3>
+    <ul *ngIf="cases.length > 0" class="list">
+      <li *ngFor="let c of cases" [class.selected]="selectedCase?.id === c.id" (click)="selectCase(c)">
+        <div>
+          <span class="patient">{{ c.patientName }}</span>
+          <span class="type">{{ c.caseType }}</span>
+        </div>
+        <span class="status">{{ c.status }}</span>
+      </li>
+    </ul>
+    <div *ngIf="cases.length === 0" class="empty">No cases pending findings</div>
+  </div>
+
+  <div class="findings-panel" *ngIf="selectedCase">
+    <h3>{{ selectedCase.patientName }} - Findings</h3>
+    <div class="findings-text" [textContent]="selectedCase.findings || 'No findings added yet'"></div>
+    <button class="btn-add" (click)="openFindingsModal()">Add/Edit Findings</button>
+  </div>
+
+  <div *ngIf="showModal" class="modal-overlay">
+    <div class="modal">
+      <h3>Add Findings for {{ selectedCase?.patientName }}</h3>
+      <textarea [(ngModel)]="findingsText" placeholder="Enter your findings..."></textarea>
+      <div class="modal-actions">
+        <button class="btn-primary" (click)="saveFinding()">Save</button>
+        <button class="btn" (click)="showModal = false">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>

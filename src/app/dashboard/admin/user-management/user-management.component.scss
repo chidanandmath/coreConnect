@@ -1,0 +1,101 @@
+.user-management {
+  padding: 22px;
+  background: linear-gradient(180deg, #ffffff, #fbfeff);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.06);
+  border: 1px solid rgba(15, 23, 42, 0.04);
+  color: #0b1220;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.actions { display:flex; gap:10px; }
+
+.btn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg,#2bb6b0,#2b8be0);
+  color: white;
+  box-shadow: 0 6px 18px rgba(43, 139, 224, 0.16);
+}
+
+.btn-danger {
+  background: linear-gradient(90deg,#fecaca,#fca5a5);
+  color: #7f1d1d;
+  border: none;
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+}
+
+.users-table thead th {
+  text-align: left;
+  font-size: 13px;
+  color: #475569;
+  padding: 6px 12px;
+}
+
+.users-table tbody tr {
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(2,6,23,0.04);
+}
+
+.users-table td {
+  padding: 12px;
+  vertical-align: middle;
+  border: none;
+  color: #0b1220;
+}
+
+.users-table td.actions-cell { display:flex; gap:8px; }
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2,6,23,0.45);
+  z-index: 9999;
+}
+
+.modal {
+  background: linear-gradient(180deg,#ffffff,#f8fafc);
+  padding: 20px;
+  border-radius: 12px;
+  width: 360px;
+  box-shadow: 0 12px 30px rgba(2,6,23,0.18);
+  border: 1px solid rgba(15,23,42,0.06);
+}
+
+.modal input, .modal select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(15,23,42,0.06);
+  margin-bottom: 8px;
+}
+
+.modal-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:12px; }
+
+@media (max-width: 720px) {
+  .users-table td { padding: 10px 8px; }
+  .modal { width: 92%; }
+}

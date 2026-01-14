@@ -1,0 +1,45 @@
+<div class="user-management">
+  <div class="header">
+    <h2>Users</h2>
+    <div class="actions">
+      <button class="btn" (click)="startAdd()">+ Add User</button>
+      <button class="btn" (click)="refresh()">Refresh</button>
+    </div>
+  </div>
+
+  <div *ngIf="showForm" class="overlay">
+    <div class="modal">
+      <h3>{{ editing ? 'Edit User' : 'Add User' }}</h3>
+      <label>Username</label>
+      <input [(ngModel)]="form.username" />
+      <label>Password</label>
+      <input type="password" [(ngModel)]="form.password" />
+      <label>Role</label>
+      <select [(ngModel)]="form.role">
+        <option value="ADMIN">Admin</option>
+        <option value="DOCTOR">Doctor</option>
+        <option value="PATIENT">Patient</option>
+      </select>
+      <div class="modal-actions">
+        <button (click)="save()" class="btn-primary">Save</button>
+        <button (click)="showForm=false" class="btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <table class="users-table">
+    <thead>
+      <tr><th>Username</th><th>Role</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let u of users">
+        <td>{{ u.username }}</td>
+        <td>{{ u.role }}</td>
+        <td>
+          <button class="btn" (click)="startEdit(u)">Edit</button>
+          <button class="btn-danger" (click)="deleteUser(u.username)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

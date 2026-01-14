@@ -1,0 +1,23 @@
+.role-management {
+	background: linear-gradient(180deg,#ffffff,#fbfeff);
+	padding: 18px;
+	border-radius: 12px;
+	box-shadow: 0 8px 20px rgba(2,6,23,0.06);
+	border: 1px solid rgba(15,23,42,0.04);
+}
+
+.role-management h3 { margin: 0 0 8px 0; color: #0b1220; }
+
+.role-management ul { margin:8px 0 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px; }
+
+.role-management li {
+	padding: 12px;
+	background: #fff;
+	border-radius: 8px;
+	border: 1px solid rgba(236, 246, 255, 0.6);
+	display:flex;
+	justify-content:space-between;
+	align-items:center;
+}
+
+.role-permissions { color:#64748b; font-size:13px; }
